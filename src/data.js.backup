@@ -1,0 +1,99 @@
+
+export const clubs = [
+  { id: "bengaluru", name: "Bengaluru FC", shortName: "BFC", coach: "Pep Muñoz", stadium: "Sree Kanteerava Stadium", city: "Bengaluru", color: "#1768AC" },
+  { id: "chennaiyin", name: "Chennaiyin FC", shortName: "CFC", coach: "Clifford Miranda", stadium: "Jawaharlal Nehru Stadium", city: "Chennai", color: "#183B73" },
+  { id: "churchill", name: "Churchill Brothers FC", shortName: "CBFC", coach: "Dimitris Dimitriou", stadium: "Fatorda Stadium", city: "Goa", color: "#D71920" },
+  { id: "east-bengal", name: "East Bengal FC", shortName: "EBFC", coach: "Antonio López Habas", stadium: "Vivekananda Yuba Bharati Krirangan", city: "Kolkata", color: "#D71920" },
+  { id: "fc-goa", name: "FC Goa", shortName: "FCG", coach: "Ángel Viadero", stadium: "Fatorda Stadium", city: "Goa", color: "#F58220" },
+  { id: "inter-kashi", name: "Inter Kashi", shortName: "IKFC", coach: "Carlos Vaz Pinto", stadium: "Shree Shiv Chhatrapati Sports Complex", city: "Pune", color: "#E6B325" },
+  { id: "kerala-blasters", name: "Kerala Blasters FC", shortName: "KBFC", coach: "Ashley Westwood", stadium: "Jawaharlal Nehru Stadium", city: "Kochi", color: "#F5D21B" },
+  { id: "mohun-bagan", name: "Mohun Bagan Super Giant", shortName: "MBSG", coach: "Panagiotis Dilmperis", stadium: "Vivekananda Yuba Bharati Krirangan", city: "Kolkata", color: "#176B45" },
+  { id: "mumbai-city", name: "Mumbai City FC", shortName: "MCFC", coach: "Ashvir Singh Johal", stadium: "Mumbai Football Arena", city: "Mumbai", color: "#1766A8" },
+  { id: "northeast-united", name: "NorthEast United FC", shortName: "NEUFC", coach: "Juan Pedro Benali", stadium: "Indira Gandhi Athletic Stadium", city: "Guwahati", color: "#D71920" },
+  { id: "odisha", name: "Odisha FC", shortName: "OFC", coach: "Bibiano Fernandes", stadium: "Kalinga Stadium", city: "Bhubaneswar", color: "#6B287D" },
+  { id: "punjab", name: "Punjab FC", shortName: "PFC", coach: "Pavlos Dermetzakis", stadium: "Jawaharlal Nehru Stadium", city: "New Delhi", color: "#D71920" },
+  { id: "sporting-delhi", name: "Sporting Club Delhi", shortName: "SCD", coach: "Tomasz Tchórz", stadium: "Jawaharlal Nehru Stadium", city: "New Delhi", color: "#E5B52B" }
+];
+
+const keralaSquad = [
+  ["Amrinder Singh", "Goalkeeper"],
+  ["Arsh Sheikh", "Goalkeeper"],
+  ["Alsabith ST", "Goalkeeper"],
+  ["Jaganath Jayan", "Defender"],
+  ["James Bolton", "Defender"],
+  ["Bikash Yumnam", "Defender"],
+  ["Fallou Ndiaye", "Defender"],
+  ["Hormipam Ruivah", "Defender"],
+  ["Sumit Sharma", "Defender"],
+  ["Huidrom Singh", "Defender"],
+  ["Aibanbha Dohling", "Defender"],
+  ["Likmabam Rakesh", "Defender"],
+  ["Sandeep Singh", "Defender"],
+  ["Sahil Tavora", "Midfielder"],
+  ["Freddy Lallawmawma", "Midfielder"],
+  ["Ebindas Y", "Midfielder"],
+  ["Paul Ramfangzauva", "Midfielder"],
+  ["Joel Lalramengmawia", "Midfielder"],
+  ["Nebojsa Kosovic", "Midfielder"],
+  ["Vibin Mohanan", "Midfielder"],
+  ["Andre Green", "Midfielder"],
+  ["R Lalthanmawia", "Midfielder"],
+  ["Mohammed Yasir", "Midfielder"],
+  ["Taison Singh", "Midfielder"],
+  ["Mohammad Sanan", "Midfielder"],
+  ["Adrián Luna", "Forward"],
+  ["Korou Singh", "Forward"],
+  ["Momo Yansane", "Forward"],
+  ["Ramhlunchhunga", "Forward"],
+  ["Sreekuttan MS", "Forward"]
+];
+
+export const players = [
+  ...keralaSquad.map(([name, position], index) => ({
+    id: index + 1,
+    name,
+    club: "Kerala Blasters FC",
+    position
+  })),
+  {
+    id: 31,
+    name: "Sunil Chhetri",
+    club: "Bengaluru FC",
+    position: "Forward"
+  },
+  {
+    id: 32,
+    name: "Dimitri Petratos",
+    club: "Mohun Bagan Super Giant",
+    position: "Forward"
+  },
+  {
+    id: 33,
+    name: "Lallianzuala Chhangte",
+    club: "Mumbai City FC",
+    position: "Forward"
+  }
+];
+
+export const fixtures = [
+  { id: 1, home: "Kerala Blasters FC", away: "Bengaluru FC", date: "To be announced", venue: "Kochi" },
+  { id: 2, home: "FC Goa", away: "Mumbai City FC", date: "To be announced", venue: "Goa" },
+  { id: 3, home: "East Bengal FC", away: "Chennaiyin FC", date: "To be announced", venue: "Kolkata" }
+];
+
+export const pointsTable = [
+  { position: 1, club: "Kerala Blasters FC", played: 10, won: 4, drawn: 1, lost: 5, goalsFor: 15, goalsAgainst: 10, goalDifference: 5, points: 13 },
+  { position: 2, club: "Bengaluru FC", played: 10, won: 3, drawn: 2, lost: 5, goalsFor: 14, goalsAgainst: 10, goalDifference: 4, points: 11 },
+  { position: 3, club: "Mohun Bagan Super Giant", played: 10, won: 3, drawn: 1, lost: 6, goalsFor: 13, goalsAgainst: 10, goalDifference: 3, points: 10 },
+  { position: 4, club: "NorthEast United FC", played: 10, won: 2, drawn: 3, lost: 5, goalsFor: 12, goalsAgainst: 10, goalDifference: 2, points: 9 },
+  { position: 5, club: "Chennaiyin FC", played: 10, won: 2, drawn: 2, lost: 6, goalsFor: 11, goalsAgainst: 10, goalDifference: 1, points: 8 },
+  { position: 6, club: "FC Goa", played: 10, won: 2, drawn: 1, lost: 7, goalsFor: 10, goalsAgainst: 10, goalDifference: 0, points: 7 },
+  { position: 7, club: "Mumbai City FC", played: 10, won: 1, drawn: 3, lost: 6, goalsFor: 9, goalsAgainst: 10, goalDifference: -1, points: 6 },
+  { position: 8, club: "East Bengal FC", played: 10, won: 1, drawn: 2, lost: 7, goalsFor: 8, goalsAgainst: 10, goalDifference: -2, points: 5 },
+  { position: 9, club: "Punjab FC", played: 10, won: 1, drawn: 1, lost: 8, goalsFor: 7, goalsAgainst: 10, goalDifference: -3, points: 4 },
+  { position: 10, club: "Odisha FC", played: 10, won: 1, drawn: 0, lost: 9, goalsFor: 6, goalsAgainst: 10, goalDifference: -4, points: 3 },
+  { position: 11, club: "Inter Kashi", played: 10, won: 0, drawn: 2, lost: 8, goalsFor: 5, goalsAgainst: 10, goalDifference: -5, points: 2 },
+  { position: 12, club: "Churchill Brothers FC", played: 10, won: 0, drawn: 1, lost: 9, goalsFor: 4, goalsAgainst: 10, goalDifference: -6, points: 1 },
+  { position: 13, club: "Sporting Club Delhi", played: 10, won: 0, drawn: 0, lost: 10, goalsFor: 3, goalsAgainst: 10, goalDifference: -7, points: 0 }
+];
+
