@@ -105,6 +105,31 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="club-statistics-section">
+        <div className="home-section-heading">
+          <span>THE LEAGUE IN NUMBERS</span>
+          <h2>CLUB STATISTICS</h2>
+          <p>A quick overview of clubs and player positions in THE ISL HUB.</p>
+        </div>
+
+        <div className="club-statistics-grid">
+          {[
+            { label: "ISL CLUBS", value: clubs.length, icon: "🏆" },
+            { label: "TOTAL PLAYERS", value: players.length, icon: "⚽" },
+            { label: "GOALKEEPERS", value: players.filter(p => p.position === "Goalkeeper").length, icon: "🧤" },
+            { label: "DEFENDERS", value: players.filter(p => p.position === "Defender").length, icon: "🛡️" },
+            { label: "MIDFIELDERS", value: players.filter(p => p.position === "Midfielder").length, icon: "🎯" },
+            { label: "FORWARDS", value: players.filter(p => p.position === "Forward").length, icon: "🥅" }
+          ].map((stat) => (
+            <article className="club-stat-card" key={stat.label}>
+              <span className="club-stat-icon">{stat.icon}</span>
+              <strong>{stat.value}</strong>
+              <p>{stat.label}</p>
+            </article>
+          ))}
+        </div>
+      </section>
+
       <section className="home-fixtures-section">
         <div className="home-section-heading">
           <span>MATCHDAY CENTRE</span>
