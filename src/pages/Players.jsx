@@ -1,11 +1,15 @@
 import { useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import { players, clubs as allClubs } from "../data";
 
 export default function Players() {
   const [search, setSearch] = useState("");
   const [club, setClub] = useState("All");
+  const [searchParams] = useSearchParams();
+  const selectedPlayer = searchParams.get("item");
 
   const filteredPlayers = players.filter((player) => {
+    if (selectedPlayer && player.name !== selectedPlayer) return false;
     const matchesName = player.name.toLowerCase().includes(search.toLowerCase());
     const matchesClub = club === "All" || player.club === club;
     return matchesName && matchesClub;
@@ -43,7 +47,7 @@ export default function Players() {
             <div className="player-photo-wrap">
               <img
                 className="player-photo"
-                src={`/images/players/${player.id}.jpg`}
+                src={player.club === "Kerala Blasters FC" ? `/images/players/${player.id}.jpg` : "/images/players/unavailable.jpg"}
                 alt={player.name}
                 onError={(e) => {
                   e.currentTarget.style.display = "none";

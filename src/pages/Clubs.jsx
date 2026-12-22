@@ -1,4 +1,4 @@
-import { Link } from "react-router-dom";
+import { Link, useSearchParams } from "react-router-dom";
 import { clubs } from "../data";
 
 import bengaluruLogo from "../assets/logos/bengaluru.png";
@@ -32,6 +32,12 @@ const clubLogos = {
 };
 
 export default function Clubs() {
+  const [searchParams] = useSearchParams();
+  const selectedClub = searchParams.get("item");
+  const visibleClubs = selectedClub
+    ? clubs.filter((club) => club.id === selectedClub)
+    : clubs;
+
   return (
     <main className="content-page clubs-page">
       <div className="page-heading">
@@ -41,7 +47,7 @@ export default function Clubs() {
       </div>
 
       <div className="club-grid">
-        {clubs.map((club) => (
+        {visibleClubs.map((club) => (
           <Link
             to={`/clubs/${club.id}`}
             className="club-card"

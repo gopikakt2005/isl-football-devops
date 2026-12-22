@@ -117,7 +117,7 @@ export default function ClubDetails() {
                   <article className="squad-player-card" key={player.id}>
                     <div className="squad-player-photo">
                       <img
-                        src={`/images/players/${player.id}.jpg`}
+                        src={player.club === "Kerala Blasters FC" ? `/images/players/${player.id}.jpg` : "/images/players/unavailable.jpg"}
                         alt={player.name}
                         onError={(e) => {
                           e.currentTarget.style.display = "none";
