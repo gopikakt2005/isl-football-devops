@@ -3599,3 +3599,48 @@ body {
   margin: 12px 0;
 }
 
+
+/* PLAYER CARD CLUB LOGO */
+.players-page .player-photo-wrap {
+  position: relative;
+}
+
+.players-page .player-club-logo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  background: #ffffff;
+  border-radius: 50%;
+  padding: 5px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+  z-index: 2;
+}
+
+.players-page .player-photo-fallback {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 65px;
+  font-weight: 900;
+  color: #bd8b18;
+  background: #f5f6f8;
+  /* PLAYER PHOTO FAILURE FIX */
+.players-page .player-card {
+  position: relative;
+}
+
+.players-page .player-club-logo {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 48px;
+  height: 48px;
+  object-fit: contain;
+  z-index: 2;
+}
+}
