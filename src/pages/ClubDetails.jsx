@@ -40,6 +40,7 @@ const fanPhotos = {
   "East Bengal FC": "/images/fans/east-bengal.jpg",
   "Chennaiyin FC": "/images/fans/chennaiyin.jpg",
   "FC Goa": "/images/fans/fc-goa.jpg",
+  "Inter Kashi": "/images/fans/inter-kashi.png",
   "Mohun Bagan Super Giant": "/images/fans/mohun-bagan.jpg",
   "Mumbai City FC": "/images/fans/mumbai-city.png",
   "NorthEast United FC": "/images/fans/northeast-united.jpg",
@@ -47,6 +48,74 @@ const fanPhotos = {
   "Punjab FC": "/images/fans/punjab.png",
   "Sporting Club Delhi": "/images/fans/sporting-delhi.jpg",
   "Churchill Brothers FC": "/images/fans/churchill-brothers.jpg",
+};
+
+const fanMessages = {
+  "Kerala Blasters FC": {
+    eyebrow: "YELLOW ARMY",
+    title: "Manjappada. One Heart.",
+    subtitle: "The pride of Kerala",
+  },
+  "Bengaluru FC": {
+    eyebrow: "THE BLUES",
+    title: "The Blues. The Believers.",
+    subtitle: "Bengaluru supporters",
+  },
+  "East Bengal FC": {
+    eyebrow: "RED AND GOLD",
+    title: "A Legacy of Passion.",
+    subtitle: "The pride of East Bengal",
+  },
+  "Chennaiyin FC": {
+    eyebrow: "WHISTLE PODU",
+    title: "Stand Together. Fight Together.",
+    subtitle: "Chennaiyin supporters",
+  },
+  "FC Goa": {
+    eyebrow: "GAUR NATION",
+    title: "The Pride of Goa.",
+    subtitle: "Goa supporters",
+  },
+  "Inter Kashi": {
+    eyebrow: "KASHI UNITED",
+    title: "A New City. One Passion.",
+    subtitle: "Inter Kashi supporters",
+  },
+  "Mohun Bagan Super Giant": {
+    eyebrow: "MARINERS",
+    title: "Pride. Passion. Legacy.",
+    subtitle: "The Mariners family",
+  },
+  "Mumbai City FC": {
+    eyebrow: "ISLANDERS",
+    title: "One City. One Club.",
+    subtitle: "Mumbai supporters",
+  },
+  "NorthEast United FC": {
+    eyebrow: "HIGHLANDERS",
+    title: "Eight States. One Dream.",
+    subtitle: "The Highlander family",
+  },
+  "Odisha FC": {
+    eyebrow: "KALINGA WARRIORS",
+    title: "The Spirit of Odisha.",
+    subtitle: "Odisha supporters",
+  },
+  "Punjab FC": {
+    eyebrow: "SHER-E-PUNJAB",
+    title: "The Pride. The Passion.",
+    subtitle: "Punjab supporters",
+  },
+  "Sporting Club Delhi": {
+    eyebrow: "CAPITAL FOOTBALL",
+    title: "Delhi. United by Football.",
+    subtitle: "Delhi supporters",
+  },
+  "Churchill Brothers FC": {
+    eyebrow: "RED MACHINES",
+    title: "Tradition. Pride. Passion.",
+    subtitle: "Churchill Brothers supporters",
+  },
 };
 
 const coachPhotos = {
@@ -106,6 +175,11 @@ function ClubHero({ club, logo }) {
   const [coachPhotoFailed, setCoachPhotoFailed] = useState(false);
 
   const fanPhoto = fanPhotos[club.name];
+  const fanMessage = fanMessages[club.name] || {
+    eyebrow: "THE HEART OF THE CLUB",
+    title: "United by Football.",
+    subtitle: `${club.city || club.name} Supporters`,
+  };
   const coachPhoto = coachPhotos[club.name];
 
   return (
@@ -129,9 +203,9 @@ function ClubHero({ club, logo }) {
           <>
             <div className="club-profile-photo-overlay" />
             <div className="club-profile-visual-caption">
-              <span>THE HEART OF THE CLUB</span>
-              <h2>One Club. One Family.</h2>
-              <p>{club.city || ""} Supporters</p>
+              <span>{fanMessage.eyebrow}</span>
+              <h2>{fanMessage.title}</h2>
+              <p>{fanMessage.subtitle}</p>
             </div>
           </>
         )}

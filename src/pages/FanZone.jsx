@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { clubs, players } from "../data";
+import { savePollVote, saveQuizResult } from "../fanLeaderboard";
 
 const logoFiles = {
   bengaluru: "bengaluru.png",
@@ -231,6 +232,7 @@ export default function FanZone() {
                           key={`${player.club}-${player.name}`}
                           onClick={() => {
                             setVote(player.name);
+                            savePollVote(selectedClub, player.name);
                             setFanVotes((previous) => ({
                               ...previous,
                               [player.name]: (previous[player.name] || 0) + 1,
@@ -353,6 +355,7 @@ export default function FanZone() {
                         setAnswerSubmitted(false);
 
                         if (questionIndex === 4) {
+                          saveQuizResult(selectedClub, points);
                           setQuizDone(true);
                         } else {
                           setQuestionIndex((previous) => previous + 1);
