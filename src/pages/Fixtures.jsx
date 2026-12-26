@@ -216,14 +216,38 @@ export default function Fixtures() {
         </div>
       )}
 
-      <div className="mc-disclaimer">
-        <strong>About this section</strong>
-        <p>
-          This website is an independent portfolio project.
-          Fixture information is demonstration data and is not an
-          official live league schedule or live score service.
-        </p>
-      </div>
+      <section className="mc-guide">
+        <div className="mc-guide-heading">
+          <span>MATCH CENTRE GUIDE</span>
+          <h2>Everything you need for matchday.</h2>
+          <p>Explore fixtures and follow your favourite clubs in one place.</p>
+        </div>
+
+        <div className="mc-guide-grid">
+          <article className="mc-guide-item">
+            <div className="mc-guide-icon">⚽</div>
+            <h3>Upcoming Fixtures</h3>
+            <p>Explore listed matches with team, date and venue information.</p>
+          </article>
+
+          <article className="mc-guide-item">
+            <div className="mc-guide-icon">🏆</div>
+            <h3>Choose Your Club</h3>
+            <p>Use the club filter to find fixtures featuring your favourite team.</p>
+          </article>
+
+          <article className="mc-guide-item">
+            <div className="mc-guide-icon">📋</div>
+            <h3>Match Results</h3>
+            <p>Verified results will be displayed when reliable information is available.</p>
+          </article>
+        </div>
+
+        <div className="mc-guide-note">
+          <strong>About this project</strong>
+          <p>This is an independent ISL Football Hub portfolio project. Fixture information is demonstration data, not an official live league schedule or live score service.</p>
+        </div>
+      </section>
     </main>
   );
 }

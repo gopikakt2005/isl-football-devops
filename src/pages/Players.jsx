@@ -1,4 +1,3 @@
-
 import { useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { players, clubs as allClubs } from "../data";
@@ -26,26 +25,6 @@ export default function Players() {
 
   const selectedPlayer = searchParams.get("item");
 
-  // Players to hide from the Players page
-  const hiddenPlayerNames = [
-    "Sandip Mandi",
-    "Danish Farooq",
-    "Guite Vanlalpeka",
-    "Laishram Rishikanta Meitei",
-    "Mohammed Aimen",
-    "Yohann Victor Britto",
-    "Lalramsanga",
-    "Pasang Dorjee Tamang",
-    "Stendly Fernandes",
-    "Moses Lalrinzuala",
-    "Yohann Britto",
-    "Bogdan Mandic",
-    "John Okoli",
-    "Aorem Mahesh Singh",
-    "ara Sharma",
-    "Sayan Banerjee"
-  ];
-
   const clubFolders = {
     "Bengaluru FC": "bengaluru-fc",
     "East Bengal FC": "east-bengal-fc",
@@ -58,7 +37,7 @@ export default function Players() {
     "Punjab FC": "punjab",
     "Sporting Club Delhi": "sporting-delhi",
     "Churchill Brothers FC": "churchill-brothers",
-    "NorthEast United FC": "northeast-united"
+    "NorthEast United FC": "northeast-united",
   };
 
   const clubLogos = {
@@ -74,7 +53,7 @@ export default function Players() {
     "NorthEast United FC": northeastLogo,
     "Odisha FC": odishaLogo,
     "Punjab FC": punjabLogo,
-    "Sporting Club Delhi": sportingLogo
+    "Sporting Club Delhi": sportingLogo,
   };
 
   const getPlayerPhoto = (player) => {
@@ -86,19 +65,12 @@ export default function Players() {
 
     if (!folder) return "";
 
-    const ext =
-      player.club === "Bengaluru FC" ? "jpg" : "png";
+    const ext = player.club === "Bengaluru FC" ? "jpg" : "png";
 
     return `/images/players/${folder}/${player.id}.${ext}`;
   };
 
   const filteredPlayers = players.filter((player) => {
-    const isHidden = hiddenPlayerNames.some((name) =>
-      player.name.toLowerCase().includes(name.toLowerCase())
-    );
-
-    if (isHidden) return false;
-
     if (selectedPlayer && player.name !== selectedPlayer) {
       return false;
     }
@@ -117,13 +89,18 @@ export default function Players() {
   });
 
   const visiblePlayers = filteredPlayers.filter((player) => {
-    const playerKey = `${player.club}-${player.id}`;
-    return !failedPhotos.includes(playerKey);
+    const key = `${player.club}-${player.id}`;
+    return !failedPhotos.includes(key) && Boolean(getPlayerPhoto(player));
   });
+
+  const markFailed = (key) => {
+    setFailedPhotos((prev) =>
+      prev.includes(key) ? prev : [...prev, key]
+    );
+  };
 
   return (
     <main className="content-page players-page">
-
       <div className="page-heading">
         <span>MEET THE STARS</span>
         <h1>PLAYER PROFILES</h1>
@@ -131,7 +108,6 @@ export default function Players() {
       </div>
 
       <div className="player-filters">
-
         <input
           type="text"
           placeholder="Search player..."
@@ -144,7 +120,6 @@ export default function Players() {
           onChange={(e) => setClub(e.target.value)}
         >
           <option value="All">All Clubs</option>
-
           {allClubs.map((team) => (
             <option key={team.id} value={team.name}>
               {team.name}
@@ -157,7 +132,6 @@ export default function Players() {
           onChange={(e) => setPosition(e.target.value)}
         >
           <option value="All">All Positions</option>
-
           {[...new Set(players.map((player) => player.position))]
             .filter(Boolean)
             .sort()
@@ -167,7 +141,6 @@ export default function Players() {
               </option>
             ))}
         </select>
-
       </div>
 
       <p className="player-count">
@@ -175,26 +148,22 @@ export default function Players() {
       </p>
 
       <div className="player-grid">
-
-        {visiblePlayers.map((player) => {
+        {filteredPlayers.map((player) => {
           const playerKey = `${player.club}-${player.id}`;
+          const photo = getPlayerPhoto(player);
+
+          if (!photo || failedPhotos.includes(playerKey)) {
+            return null;
+          }
 
           return (
             <article className="player-card" key={playerKey}>
-
               <div className="player-photo-wrap">
-
                 <img
                   className="player-photo"
-                  src={getPlayerPhoto(player)}
+                  src={photo}
                   alt={player.name}
-                  onError={() => {
-                    setFailedPhotos((prev) =>
-                      prev.includes(playerKey)
-                        ? prev
-                        : [...prev, playerKey]
-                    );
-                  }}
+                  onError={() => markFailed(playerKey)}
                 />
 
                 {player.number != null && (
@@ -202,7 +171,6 @@ export default function Players() {
                     #{player.number}
                   </span>
                 )}
-
               </div>
 
               {clubLogos[player.club] && (
@@ -210,14 +178,10 @@ export default function Players() {
                   className="player-club-logo"
                   src={clubLogos[player.club]}
                   alt={`${player.club} logo`}
-                  onError={(e) => {
-                    e.currentTarget.style.display = "none";
-                  }}
                 />
               )}
 
               <h2>{player.name}</h2>
-
               <p>{player.club}</p>
 
               <p>
@@ -226,17 +190,14 @@ export default function Players() {
                   ? ` · ${player.nationality}`
                   : ""}
               </p>
-
             </article>
           );
         })}
 
-        {visiblePlayers.length === 0 && (
+        {filteredPlayers.length === 0 && (
           <p>No players found.</p>
         )}
-
       </div>
     </main>
   );
 }
-

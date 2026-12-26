@@ -1,4 +1,3 @@
-
 import React, { useState } from "react";
 import { useParams, Link } from "react-router-dom";
 import { clubs, players } from "../data";
@@ -144,6 +143,7 @@ function getClubLogo(clubName) {
 
   const match = Object.entries(logoFiles).find(([path]) => {
     const filename = path.split("/").pop().toLowerCase();
+
     const cleanName = filename
       .replace(/\.[^.]+$/, "")
       .replace(/[^a-z0-9]/g, "");
@@ -165,7 +165,8 @@ function getPlayerPhoto(player) {
 
   if (!folder) return "";
 
-  const extension = player.club === "Bengaluru FC" ? "jpg" : "png";
+  const extension =
+    player.club === "Bengaluru FC" ? "jpg" : "png";
 
   return `/images/players/${folder}/${player.id}.${extension}`;
 }
@@ -175,11 +176,13 @@ function ClubHero({ club, logo }) {
   const [coachPhotoFailed, setCoachPhotoFailed] = useState(false);
 
   const fanPhoto = fanPhotos[club.name];
+
   const fanMessage = fanMessages[club.name] || {
     eyebrow: "THE HEART OF THE CLUB",
     title: "United by Football.",
     subtitle: `${club.city || club.name} Supporters`,
   };
+
   const coachPhoto = coachPhotos[club.name];
 
   return (
@@ -212,7 +215,9 @@ function ClubHero({ club, logo }) {
       </div>
 
       <div className="club-profile-identity">
-        <span className="club-profile-eyebrow">OFFICIAL CLUB PROFILE</span>
+        <span className="club-profile-eyebrow">
+          OFFICIAL CLUB PROFILE
+        </span>
 
         {logo && (
           <img
@@ -252,6 +257,8 @@ function ClubHero({ club, logo }) {
 
 function PlayerCard({ player, logo }) {
   const [photoFailed, setPhotoFailed] = useState(false);
+  const [photoLoaded, setPhotoLoaded] = useState(false);
+
   const playerPhoto = getPlayerPhoto(player);
 
   if (photoFailed || !playerPhoto) {
@@ -259,12 +266,18 @@ function PlayerCard({ player, logo }) {
   }
 
   return (
-    <article className="club-player-card">
+    <article
+      className="club-player-card"
+      style={{
+        visibility: photoLoaded ? "visible" : "hidden",
+      }}
+    >
       <div className="club-player-photo">
         <img
           src={playerPhoto}
           alt={player.name}
           loading="lazy"
+          onLoad={() => setPhotoLoaded(true)}
           onError={() => setPhotoFailed(true)}
         />
       </div>
@@ -359,7 +372,10 @@ export default function ClubDetails() {
               if (positionPlayers.length === 0) return null;
 
               return (
-                <div className="club-position-group" key={position}>
+                <div
+                  className="club-position-group"
+                  key={position}
+                >
                   <h3 className="club-position-title">
                     {position}
                     <span>{positionPlayers.length}</span>
@@ -383,4 +399,3 @@ export default function ClubDetails() {
     </main>
   );
 }
-

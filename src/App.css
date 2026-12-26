@@ -7446,3 +7446,279 @@ body {
     border-radius: 11px;
   }
 }
+
+/* CLUB RANKING LOGOS */
+.club-ranking-logo {
+  width: 52px;
+  height: 52px;
+  min-width: 52px;
+  flex: 0 0 52px;
+  padding: 7px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  border-radius: 12px;
+  background: #ffffff;
+  border: 1px solid #eadfca;
+}
+
+.club-ranking-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+}
+
+/* PREMIUM MATCH CENTRE UPGRADE */
+.mc-fixture-card {
+  position: relative;
+  overflow: hidden;
+  padding: 25px;
+  border: 1px solid #e9dfca;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff 0%, #fffdf8 100%);
+  box-shadow: 0 8px 26px rgba(23, 36, 56, 0.055);
+}
+
+.mc-fixture-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 4px;
+  background: linear-gradient(90deg, #d5a52e, #f1d88c, #d5a52e);
+}
+
+.mc-fixture-card:hover {
+  transform: translateY(-6px);
+  border-color: #d5a52e;
+  box-shadow: 0 16px 35px rgba(23, 36, 56, 0.11);
+}
+
+.mc-teams {
+  padding: 34px 8px;
+  gap: 14px;
+}
+
+.mc-team img,
+.mc-logo-fallback {
+  width: 88px;
+  height: 88px;
+  padding: 7px;
+  object-fit: contain;
+  border-radius: 18px;
+  background: #ffffff;
+  border: 1px solid #f0e8d8;
+  box-shadow: 0 5px 15px rgba(23, 36, 56, 0.07);
+  transition: transform 0.25s ease;
+}
+
+.mc-fixture-card:hover .mc-team img {
+  transform: scale(1.07);
+}
+
+.mc-team h3 {
+  margin-top: 3px;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.mc-vs {
+  width: 44px;
+  height: 44px;
+  border: 1px solid #eadbb9;
+  background: #fff8e8;
+  color: #a77b19;
+  font-size: 13px;
+  box-shadow: 0 4px 12px rgba(167, 123, 25, 0.10);
+}
+
+.mc-match-info {
+  padding: 19px 3px;
+  gap: 18px;
+}
+
+.mc-match-info strong {
+  line-height: 1.6;
+  font-size: 12px;
+}
+
+.mc-card-footer {
+  padding-top: 18px;
+}
+
+.mc-upcoming-status {
+  border: 1px solid #f0dfb5;
+  background: #fff8e8;
+}
+
+@media (max-width: 480px) {
+  .mc-fixture-card {
+    padding: 19px 15px;
+  }
+
+  .mc-team img,
+  .mc-logo-fallback {
+    width: 68px;
+    height: 68px;
+  }
+
+  .mc-team h3 {
+    font-size: 12px;
+  }
+
+  .mc-teams {
+    grid-template-columns: minmax(0, 1fr) 38px minmax(0, 1fr);
+    gap: 5px;
+    padding: 26px 0;
+  }
+
+  .mc-vs {
+    width: 36px;
+    height: 36px;
+  }
+}
+
+
+/* MATCH CENTRE GUIDE - PREMIUM WHITE & GOLD */
+.mc-guide {
+  margin-top: 34px;
+  padding: 30px;
+  border: 1px solid #eee5d3;
+  border-radius: 20px;
+  background: linear-gradient(145deg, #ffffff, #fffdf8);
+  box-shadow: 0 8px 25px rgba(23, 36, 56, 0.045);
+}
+
+.mc-guide-heading {
+  margin-bottom: 24px;
+}
+
+.mc-guide-heading > span {
+  color: #b78619;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 1.8px;
+}
+
+.mc-guide-heading h2 {
+  margin: 9px 0 7px;
+  color: #172438;
+  font-size: 23px;
+  font-weight: 850;
+}
+
+.mc-guide-heading p {
+  margin: 0;
+  color: #77808e;
+  font-size: 13px;
+  line-height: 1.7;
+}
+
+.mc-guide-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 15px;
+}
+
+.mc-guide-item {
+  padding: 20px;
+  border: 1px solid #f0e8d8;
+  border-radius: 15px;
+  background: #ffffff;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.mc-guide-item:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 9px 22px rgba(23, 36, 56, 0.07);
+}
+
+.mc-guide-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  background: #fff7e5;
+  font-size: 21px;
+}
+
+.mc-guide-item h3 {
+  margin: 0 0 8px;
+  color: #172438;
+  font-size: 14px;
+  font-weight: 800;
+}
+
+.mc-guide-item p {
+  margin: 0;
+  color: #78818e;
+  font-size: 12px;
+  line-height: 1.75;
+}
+
+.mc-guide-note {
+  margin-top: 20px;
+  padding: 17px 19px;
+  border-left: 3px solid #d5a52e;
+  border-radius: 0 10px 10px 0;
+  background: #faf8f2;
+}
+
+.mc-guide-note strong {
+  color: #273447;
+  font-size: 12px;
+}
+
+.mc-guide-note p {
+  margin: 6px 0 0;
+  color: #77808e;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+@media (max-width: 700px) {
+  .mc-guide {
+    padding: 21px 16px;
+  }
+
+  .mc-guide-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .mc-guide-heading h2 {
+    font-size: 20px;
+  }
+}
+
+
+/* FOOTER GITHUB REPOSITORY LINK */
+.footer-github-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  width: fit-content;
+  margin-top: 17px;
+  padding: 10px 14px;
+  border: 1px solid #e8d8b4;
+  border-radius: 8px;
+  background: #fffaf0;
+  color: #9a7118;
+  font-size: 10px;
+  font-weight: 850;
+  letter-spacing: 0.8px;
+  text-decoration: none;
+  transition: all 0.2s ease;
+}
+
+.footer-github-link:hover {
+  background: #d5a52e;
+  color: #ffffff;
+  transform: translateY(-2px);
+}

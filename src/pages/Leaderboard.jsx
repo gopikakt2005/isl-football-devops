@@ -3,6 +3,36 @@ import { useMemo, useState } from "react";
 import { clubs } from "../data";
 import { getFanRecords } from "../fanLeaderboard";
 
+import bengaluruLogo from "../assets/logos/bengaluru.png";
+import chennaiyinLogo from "../assets/logos/chennaiyin.png";
+import churchillLogo from "../assets/logos/churchill.png";
+import eastBengalLogo from "../assets/logos/east-bengal.png";
+import fcGoaLogo from "../assets/logos/fc-goa.png";
+import interKashiLogo from "../assets/logos/inter-kashi.png";
+import keralaBlastersLogo from "../assets/logos/kerala-blasters.png";
+import mohunBaganLogo from "../assets/logos/mohun-bagan.png";
+import mumbaiCityLogo from "../assets/logos/mumbai-city.png";
+import northeastUnitedLogo from "../assets/logos/northeast-united.png";
+import odishaLogo from "../assets/logos/odisha.png";
+import punjabLogo from "../assets/logos/punjab.png";
+import sportingDelhiLogo from "../assets/logos/sporting-delhi.png";
+
+const clubLogos = {
+  "Bengaluru FC": bengaluruLogo,
+  "Chennaiyin FC": chennaiyinLogo,
+  "Churchill Brothers FC": churchillLogo,
+  "East Bengal FC": eastBengalLogo,
+  "FC Goa": fcGoaLogo,
+  "Inter Kashi": interKashiLogo,
+  "Kerala Blasters FC": keralaBlastersLogo,
+  "Mohun Bagan Super Giant": mohunBaganLogo,
+  "Mumbai City FC": mumbaiCityLogo,
+  "NorthEast United FC": northeastUnitedLogo,
+  "Odisha FC": odishaLogo,
+  "Punjab FC": punjabLogo,
+  "Sporting Club Delhi": sportingDelhiLogo,
+};
+
 const scorers = [
   { name: "Sunil Chhetri", club: "Bengaluru FC", goals: 12, assists: 4, image: "/images/players/bengaluru-fc/61.jpg" },
   { name: "Adrian Luna", club: "Kerala Blasters FC", goals: 10, assists: 7, image: "/images/players/26.jpg" },
@@ -160,8 +190,18 @@ export default function Leaderboard() {
                   <span className={`fan-ranking-position rank-${index + 1}`}>
                     {String(index + 1).padStart(2, "0")}
                   </span>
-                  <div className="fan-ranking-avatar">
-                    {getInitials(fan.club || "Fan")}
+                  <div className="fan-ranking-avatar club-ranking-logo">
+                    {clubLogos[fan.club] ? (
+                      <img
+                        src={clubLogos[fan.club]}
+                        alt={`${fan.club} logo`}
+                        onError={(event) => {
+                          event.currentTarget.style.display = "none";
+                        }}
+                      />
+                    ) : (
+                      getInitials(fan.club || "Fan")
+                    )}
                   </div>
                   <div className="fan-ranking-info">
                     <h3>{fan.club}</h3>
@@ -192,8 +232,14 @@ export default function Leaderboard() {
                 <span className={`fan-ranking-position rank-${index + 1}`}>
                   {String(index + 1).padStart(2, "0")}
                 </span>
-                <div className="fan-ranking-avatar">
-                  {getInitials(club.shortName || club.name)}
+                <div className="fan-ranking-avatar club-ranking-logo">
+                  <img
+                    src={clubLogos[club.name]}
+                    alt={`${club.name} logo`}
+                    onError={(event) => {
+                      event.currentTarget.style.display = "none";
+                    }}
+                  />
                 </div>
                 <div className="fan-ranking-info">
                   <h3>{club.name}</h3>

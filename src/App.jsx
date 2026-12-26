@@ -308,6 +308,14 @@ export default function App() {
               and DevOps technologies.
             </p>
             <span>BUILT FOR THE LOVE OF FOOTBALL.</span>
+            <a
+              className="footer-github-link"
+              href="https://github.com/gopikakt2005/isl-football-devops"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <span aria-hidden="true">⌘</span> VIEW SOURCE CODE ↗
+            </a>
           </div>
         </div>
 

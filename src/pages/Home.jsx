@@ -68,13 +68,11 @@ export default function Home() {
         <div className="hero-content">
           <span className="hero-label">WELCOME TO THE ISL HUB</span>
           <h1>
-            THE HEARTBEAT OF
-            <span> INDIAN FOOTBALL.</span>
+            ONE NATION
+            <span> ONE GAME ONE PASSION</span>
           </h1>
           <p>
-            Discover every club, explore player profiles,
-            follow league standings and experience the passion
-            of Indian football.
+            Explore the clubs. Celebrate the stars. Feel the passion of Indian football.
           </p>
 
           <div className="home-actions">
