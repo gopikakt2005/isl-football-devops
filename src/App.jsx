@@ -1,5 +1,13 @@
+
 import { useState, useMemo } from "react";
-import { NavLink, Routes, Route, Link, useNavigate } from "react-router-dom";
+import {
+  NavLink,
+  Routes,
+  Route,
+  Link,
+  useNavigate,
+} from "react-router-dom";
+
 import Home from "./pages/Home";
 import Clubs from "./pages/Clubs";
 import ClubDetails from "./pages/ClubDetails";
@@ -10,6 +18,8 @@ import FanZone from "./pages/FanZone";
 import Leaderboard from "./pages/Leaderboard";
 import Venues from "./pages/Venues";
 import News from "./pages/News";
+import Stats from "./pages/Stats";
+
 import { clubs, players } from "./data";
 import "./App.css";
 
@@ -18,15 +28,20 @@ export default function App() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
+
   const navigate = useNavigate();
 
   const searchResults = useMemo(() => {
     const query = searchQuery.trim().toLowerCase();
+
     if (query.length < 2) return [];
 
     const clubResults = clubs
-      .filter((club) => [club.name, club.shortName]
-        .some((value) => value.toLowerCase().includes(query)))
+      .filter((club) =>
+        [club.name, club.shortName].some((value) =>
+          value.toLowerCase().includes(query)
+        )
+      )
       .map((club) => ({
         title: club.name,
         detail: `${club.city} · ${club.stadium}`,
@@ -35,20 +50,28 @@ export default function App() {
       }));
 
     const venueResults = clubs
-      .filter((club) => [club.stadium, club.city]
-        .some((value) => value.toLowerCase().includes(query)))
+      .filter((club) =>
+        [club.stadium, club.city].some((value) =>
+          value.toLowerCase().includes(query)
+        )
+      )
       .map((club) => ({
         title: club.stadium,
         detail: `${club.city} · ${club.name}`,
         type: "VENUE",
         path: `/venues?item=${encodeURIComponent(club.stadium)}`,
       }))
-      .filter((venue, index, venues) =>
-        venues.findIndex((item) => item.title === venue.title) === index);
+      .filter(
+        (venue, index, venues) =>
+          venues.findIndex((item) => item.title === venue.title) === index
+      );
 
     const playerResults = players
-      .filter((player) => [player.name, player.club, player.position]
-        .some((value) => value.toLowerCase().includes(query)))
+      .filter((player) =>
+        [player.name, player.club, player.position].some((value) =>
+          value.toLowerCase().includes(query)
+        )
+      )
       .slice(0, 8)
       .map((player) => ({
         title: player.name,
@@ -64,7 +87,8 @@ export default function App() {
       ["A Look at Indian Football Venues", "LEAGUE"],
     ]
       .filter(([title, category]) =>
-        `${title} ${category}`.toLowerCase().includes(query))
+        `${title} ${category}`.toLowerCase().includes(query)
+      )
       .map(([title, category]) => ({
         title,
         detail: category,
@@ -72,8 +96,18 @@ export default function App() {
         path: `/news?item=${encodeURIComponent(title)}`,
       }));
 
-    return [...clubResults, ...playerResults, ...venueResults, ...newsResults].slice(0, 12);
+    return [
+      ...clubResults,
+      ...playerResults,
+      ...venueResults,
+      ...newsResults,
+    ].slice(0, 12);
   }, [searchQuery]);
+
+  const closeMenus = () => {
+    setMoreOpen(false);
+    setMobileOpen(false);
+  };
 
   const openSearchResult = (path) => {
     navigate(path);
@@ -91,16 +125,12 @@ export default function App() {
 
   const moreItems = [
     { name: "Points Table", path: "/points-table" },
+    { name: "Stats Hub", path: "/stats" },
     { name: "Fan Zone", path: "/fan-zone" },
     { name: "Leaderboard", path: "/leaderboard" },
     { name: "Venues", path: "/venues" },
     { name: "News", path: "/news" },
   ];
-
-  const closeMenus = () => {
-    setMoreOpen(false);
-    setMobileOpen(false);
-  };
 
   return (
     <>
@@ -151,7 +181,9 @@ export default function App() {
                     to={item.path}
                     onClick={closeMenus}
                     className={({ isActive }) =>
-                      isActive ? "nav-dropdown-link active" : "nav-dropdown-link"
+                      isActive
+                        ? "nav-dropdown-link active"
+                        : "nav-dropdown-link"
                     }
                   >
                     {item.name}
@@ -188,7 +220,9 @@ export default function App() {
 
               <div className="search-results">
                 {searchQuery.trim().length < 2 ? (
-                  <p className="search-hint">Type at least 2 characters to search.</p>
+                  <p className="search-hint">
+                    Type at least 2 characters to search.
+                  </p>
                 ) : searchResults.length > 0 ? (
                   searchResults.map((result, index) => (
                     <button
@@ -196,16 +230,22 @@ export default function App() {
                       className="search-result"
                       onClick={() => openSearchResult(result.path)}
                     >
-                      <span className="search-result-type">{result.type}</span>
+                      <span className="search-result-type">
+                        {result.type}
+                      </span>
+
                       <span className="search-result-info">
                         <strong>{result.title}</strong>
                         <small>{result.detail}</small>
                       </span>
+
                       <span className="search-result-arrow">↗</span>
                     </button>
                   ))
                 ) : (
-                  <p className="search-hint">No results found. Try another keyword.</p>
+                  <p className="search-hint">
+                    No results found. Try another keyword.
+                  </p>
                 )}
               </div>
             </div>
@@ -220,6 +260,7 @@ export default function App() {
         <Route path="/players" element={<Players />} />
         <Route path="/fixtures" element={<Fixtures />} />
         <Route path="/points-table" element={<PointsTable />} />
+        <Route path="/stats" element={<Stats />} />
         <Route path="/fan-zone" element={<FanZone />} />
         <Route path="/leaderboard" element={<Leaderboard />} />
         <Route path="/venues" element={<Venues />} />
@@ -232,11 +273,15 @@ export default function App() {
             <Link to="/" className="footer-logo">
               <span>⚽</span> THE ISL HUB
             </Link>
+
             <p className="footer-description">
               Your home for Indian football. Explore clubs, discover players,
               follow fixtures and celebrate the passion of the beautiful game.
             </p>
-            <span className="footer-tagline">THE HEARTBEAT OF INDIAN FOOTBALL.</span>
+
+            <span className="footer-tagline">
+              THE HEARTBEAT OF INDIAN FOOTBALL.
+            </span>
           </div>
 
           <div className="footer-column">
@@ -250,6 +295,7 @@ export default function App() {
           <div className="footer-column">
             <h3>LEAGUE</h3>
             <Link to="/points-table">Points Table</Link>
+            <Link to="/stats">Stats Hub</Link>
             <Link to="/leaderboard">Leaderboard</Link>
             <Link to="/fan-zone">Fan Zone</Link>
             <Link to="/news">Newsroom</Link>
@@ -257,16 +303,22 @@ export default function App() {
 
           <div className="footer-column footer-project">
             <h3>THE PROJECT</h3>
-            <p>A football-focused portfolio project built with modern web and DevOps technologies.</p>
+            <p>
+              A football-focused portfolio project built with modern web
+              and DevOps technologies.
+            </p>
             <span>BUILT FOR THE LOVE OF FOOTBALL.</span>
           </div>
         </div>
 
         <div className="footer-bottom">
-          <span>© {new Date().getFullYear()} THE ISL HUB. All rights reserved.</span>
+          <span>
+            © {new Date().getFullYear()} THE ISL HUB. All rights reserved.
+          </span>
           <span>Football brings us together.</span>
         </div>
       </footer>
     </>
   );
 }
+
